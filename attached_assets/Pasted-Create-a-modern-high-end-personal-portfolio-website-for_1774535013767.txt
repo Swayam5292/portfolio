@@ -1,0 +1,137 @@
+Create a modern, high-end personal portfolio website for an AI/ML and Data Analytics student.
+
+This website should act as a dynamic resume + portfolio that automatically integrates my LinkedIn and GitHub data.
+
+🎯 CORE IDEA:
+The website should not be static — it should intelligently fetch and display:
+
+* My GitHub repositories (projects)
+* My LinkedIn achievements, certifications, and experience
+
+👤 PERSONALITY:
+
+* Futuristic, clean, premium
+* Confident and tech-focused
+* Minimal but visually rich
+
+🎨 DESIGN STYLE:
+
+* Dark + Light mode toggle
+* Glassmorphism + soft neon glow UI
+* Gradient themes (blue/purple/cyan)
+* Smooth shadows and hover effects
+* Fully responsive
+
+✨ ADVANCED ANIMATIONS:
+
+* Smooth scroll reveal animations
+* Typing animation in hero section
+* Hover tilt effects on project cards
+* Animated navbar on scroll
+* Page transitions
+* Cursor glow effect
+* Loading animation (preloader)
+
+📌 WEBSITE STRUCTURE:
+
+1. HERO SECTION
+
+* Name with typing animation
+* Subtitle: AI/ML Student | Data Enthusiast
+* Dynamic tagline
+* CTA buttons
+* Animated background (particles or gradient waves)
+
+2. ABOUT ME
+
+* Short intro
+* My journey in AI/ML
+* Goals and interests
+
+3. SKILLS
+
+* Animated skill bars or cards
+* Categories:
+  • Programming (Python, C)
+  • Data Tools (Pandas, NumPy)
+  • AI/ML concepts
+
+4. PROJECTS (AUTO FROM GITHUB)
+
+* Fetch repositories using GitHub API
+* Display:
+  • Repo name
+  • Description
+  • Language
+  • Stars
+  • Live/demo link (if available)
+* Add filtering (by language)
+* Add hover animation cards
+
+5. ACHIEVEMENTS & EXPERIENCE (AUTO FROM LINKEDIN)
+
+* Extract and display:
+  • Certifications
+  • Experience
+  • Achievements
+* Show in timeline format
+* Clean UI cards with icons
+
+6. CERTIFICATIONS
+
+* Highlight major certifications visually
+* Include badges/icons
+
+7. TECH STACK (SEPARATE PAGE)
+
+* Interactive tech stack showcase
+* Icons + descriptions
+
+8. CONTACT
+
+* Contact form with validation
+* Social links:
+  • LinkedIn
+  • GitHub
+  • Email
+
+9. FOOTER
+
+* Minimal with social icons
+
+⚙️ API INTEGRATION (IMPORTANT):
+
+* GitHub API:
+  Use: https://api.github.com/users/{username}/repos
+  Dynamically fetch and display repositories
+
+* LinkedIn Data:
+  Since LinkedIn API is restricted, simulate by:
+  • Manually adding structured JSON data OR
+  • Allow user to paste LinkedIn data which gets rendered dynamically
+
+🎯 OPTIONAL AI FEATURE:
+
+* Add a button: “Generate My Achievements”
+* User pastes LinkedIn profile text
+* AI extracts achievements and displays them in UI
+
+💡 EXTRA FEATURES:
+
+* Scroll progress bar
+* Back-to-top button
+* Theme toggle animation
+* Smooth navigation
+* Lazy loading sections
+
+⚙️ TECH STACK:
+
+* HTML, CSS, JavaScript
+* Use Fetch API for GitHub
+* Use clean modular JS
+* Optional animation libraries (AOS / GSAP)
+
+🎯 FINAL GOAL:
+The website should feel like a premium developer portfolio with dynamic content — not a static resume.
+
+It should impress recruiters instantly and showcase both technical skills and achievements in a modern, interactive way.

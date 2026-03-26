@@ -14,3 +14,38 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Saves a contact message to the database
+ * @summary Submit contact form
+ */
+export const submitContactBodyNameMax = 100;
+
+export const submitContactBodySubjectMax = 200;
+
+export const submitContactBodyMessageMin = 10;
+export const submitContactBodyMessageMax = 2000;
+
+export const SubmitContactBody = zod.object({
+  name: zod.string().min(1).max(submitContactBodyNameMax),
+  email: zod.string().email(),
+  subject: zod.string().min(1).max(submitContactBodySubjectMax),
+  message: zod
+    .string()
+    .min(submitContactBodyMessageMin)
+    .max(submitContactBodyMessageMax),
+});
+
+/**
+ * Returns all contact messages (admin use)
+ * @summary Get all contact messages
+ */
+export const GetContactsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  subject: zod.string(),
+  message: zod.string(),
+  createdAt: zod.date(),
+});
+export const GetContactsResponse = zod.array(GetContactsResponseItem);

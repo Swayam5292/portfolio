@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For page transitions, scroll animations, cursor glow, and tilt effects"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+
+images:
+  - path: "artifacts/portfolio/public/images/hero-bg.png"
+    description: "Abstract futuristic network particle mesh with glowing neon cyan and purple gradients on a deep dark slate background, cinematic lighting, 8k resolution"
+    aspect_ratio: "16:9"
+  - path: "artifacts/portfolio/public/images/avatar.png"
+    description: "Stylized cyberpunk portrait illustration of a hacker/developer with neon rim lighting in blues and purples, dark background, minimal but highly polished"
+    aspect_ratio: "1:1"
+  - path: "artifacts/portfolio/public/images/cert-ml.png"
+    description: "Minimalist glowing geometric badge representing artificial intelligence and machine learning certification, dark glassmorphism style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/portfolio/public/images/cert-data.png"
+    description: "Minimalist glowing geometric badge representing data science and analytics certification, dark glassmorphism style with cyan accents"
+    aspect_ratio: "16:9"
+
+notes:
+  - using framer-motion for smooth scroll reveals and complex interactive animations
+  - uses useSubmitContact generated hook which expects { data: { name, email, subject, message } }
+  - GitHub API relies on public unauthenticated endpoints (rate limits apply but fine for demo)

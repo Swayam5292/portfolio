@@ -59,9 +59,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-5xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight mb-6"
           >
-            Building the Future with{" "}
+            Hi, I'm{" "}
             <span className="gradient-text text-glow block mt-2">
-              Data & Intelligence
+              Swayam Kerekar
             </span>
           </motion.h1>
 

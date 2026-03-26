@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export function Projects() {
   // Using octocat as placeholder as requested
-  const { data: repos, isLoading, isError } = useGitHubRepos("octocat");
+  const { data: repos, isLoading, isError } = useGitHubRepos("Swayam5292");
   const [filter, setFilter] = useState<string>("All");
 
   const languages = ["All", ...Array.from(new Set(repos?.map(r => r.language).filter(Boolean)))];

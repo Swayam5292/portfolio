@@ -1,4 +1,3 @@
-import { motion, useScroll } from "framer-motion";
 import { Navbar } from "../components/layout/navbar";
 import { Footer } from "../components/layout/footer";
 import { Hero } from "../components/sections/hero";
@@ -9,21 +8,24 @@ import { Experience } from "../components/sections/experience";
 import { Certifications } from "../components/sections/certifications";
 import { TechStack } from "../components/sections/tech-stack";
 import { Contact } from "../components/sections/contact";
+import { ScrollProgressBar, FloatingOrb } from "../components/ui/scroll-reveal";
 
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-
   return (
-    <div className="relative min-h-screen">
-      {/* Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 z-[100] origin-left"
-        style={{ scaleX: scrollYProgress }}
-      />
-      
+    <div className="relative min-h-screen overflow-x-hidden">
+      {/* Glowing scroll progress bar */}
+      <ScrollProgressBar />
+
+      {/* Global ambient orbs that parallax on scroll */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <FloatingOrb color="rgba(34,211,238,0.18)" size={600} style={{ top: "10%", left: "-10%" }} />
+        <FloatingOrb color="rgba(168,85,247,0.15)" size={500} style={{ top: "50%", right: "-15%" }} />
+        <FloatingOrb color="rgba(59,130,246,0.12)" size={400} style={{ bottom: "20%", left: "30%" }} />
+      </div>
+
       <Navbar />
-      
-      <main>
+
+      <main className="relative z-10">
         <Hero />
         <About />
         <Skills />

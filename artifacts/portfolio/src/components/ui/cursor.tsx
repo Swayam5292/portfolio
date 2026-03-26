@@ -10,12 +10,8 @@ export function CustomCursor() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { stiffness: 700, damping: 35, mass: 0.5 };
-  const dotX = useSpring(cursorX, springConfig);
-  const dotY = useSpring(cursorY, springConfig);
-
-  const ringX = useSpring(cursorX, { stiffness: 200, damping: 25, mass: 1 });
-  const ringY = useSpring(cursorY, { stiffness: 200, damping: 25, mass: 1 });
+  const dotX = useSpring(cursorX, { stiffness: 700, damping: 35, mass: 0.5 });
+  const dotY = useSpring(cursorY, { stiffness: 700, damping: 35, mass: 0.5 });
 
   const glowX = useSpring(cursorX, { stiffness: 80, damping: 20, mass: 2 });
   const glowY = useSpring(cursorY, { stiffness: 80, damping: 20, mass: 2 });
@@ -24,18 +20,15 @@ export function CustomCursor() {
     const updateMouse = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-
       const id = ++trailIdRef.current;
       setTrail(prev => [...prev.slice(-8), { x: e.clientX, y: e.clientY, id }]);
     };
-
     const handleOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       setIsHovering(
         !!(target.closest("a") || target.closest("button") || target.closest("input") || target.closest("textarea"))
       );
     };
-
     const handleDown = () => setIsClicking(true);
     const handleUp = () => setIsClicking(false);
 
@@ -43,7 +36,6 @@ export function CustomCursor() {
     window.addEventListener("mouseover", handleOver);
     window.addEventListener("mousedown", handleDown);
     window.addEventListener("mouseup", handleUp);
-
     return () => {
       window.removeEventListener("mousemove", updateMouse);
       window.removeEventListener("mouseover", handleOver);
@@ -54,10 +46,9 @@ export function CustomCursor() {
 
   return (
     <div className="hidden md:block pointer-events-none">
-      {/* Comet trail particles */}
+      {/* Comet trail */}
       {trail.map((point, i) => {
         const opacity = (i + 1) / trail.length;
-        const scale = opacity * 0.6;
         return (
           <motion.div
             key={point.id}
@@ -67,8 +58,8 @@ export function CustomCursor() {
               y: point.y - 3,
               width: 6,
               height: 6,
-              opacity: opacity * 0.5,
-              scale,
+              opacity: opacity * 0.45,
+              scale: opacity * 0.6,
               background: `hsl(${180 + i * 10}, 100%, 60%)`,
               filter: "blur(1px)",
             }}
@@ -76,38 +67,15 @@ export function CustomCursor() {
         );
       })}
 
-      {/* Outer spinning ring */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9996]"
-        style={{ x: ringX, y: ringY }}
-      >
-        <motion.div
-          animate={{
-            width: isHovering ? 60 : isClicking ? 20 : 40,
-            height: isHovering ? 60 : isClicking ? 20 : 40,
-            rotate: 360,
-            borderColor: isHovering ? "rgba(168,85,247,0.8)" : "rgba(34,211,238,0.6)",
-          }}
-          transition={{
-            width: { type: "spring", stiffness: 300, damping: 20 },
-            height: { type: "spring", stiffness: 300, damping: 20 },
-            rotate: { duration: 3, repeat: Infinity, ease: "linear" },
-            borderColor: { duration: 0.3 },
-          }}
-          className="rounded-full border-2 border-dashed"
-          style={{ marginLeft: -20, marginTop: -20 }}
-        />
-      </motion.div>
-
-      {/* Inner solid dot */}
+      {/* Core dot */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9998]"
         style={{ x: dotX, y: dotY }}
       >
         <motion.div
           animate={{
-            width: isClicking ? 20 : isHovering ? 8 : 10,
-            height: isClicking ? 20 : isHovering ? 8 : 10,
+            width: isClicking ? 18 : isHovering ? 8 : 10,
+            height: isClicking ? 18 : isHovering ? 8 : 10,
             background: isHovering
               ? "radial-gradient(circle, #a855f7, #7c3aed)"
               : isClicking
@@ -125,7 +93,7 @@ export function CustomCursor() {
         />
       </motion.div>
 
-      {/* Large ambient glow */}
+      {/* Ambient glow */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9993]"
         style={{ x: glowX, y: glowY }}

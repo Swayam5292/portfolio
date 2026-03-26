@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Download, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 
 const roles = ["AI/ML Student", "Data Enthusiast", "Python Developer", "Problem Solver"];
 
@@ -13,14 +14,6 @@ export function Hero() {
     }, 3000);
     return () => clearInterval(interval);
   }, []);
-
-  const scrollTo = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
-  };
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -80,32 +73,33 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <button
-              onClick={() => scrollTo('#projects')}
+            <Link
+              href="/projects"
               className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 group"
             >
               View Projects
               <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-            </button>
-            <button
-              onClick={() => scrollTo('#contact')}
+            </Link>
+            <Link
+              href="/contact"
               className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold glass hover:bg-white/10 border border-white/20 text-white transition-all flex items-center justify-center gap-2 hover:-translate-y-1"
             >
               Contact Me
-            </button>
+            </Link>
           </motion.div>
         </div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce cursor-pointer"
-        onClick={() => scrollTo('#about')}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce"
       >
-        <span className="text-xs uppercase tracking-widest">Scroll</span>
-        <ChevronDown size={20} />
+        <Link href="/about" className="flex flex-col items-center gap-1 hover:text-cyan-400 transition-colors">
+          <span className="text-xs uppercase tracking-widest">Explore</span>
+          <ChevronDown size={20} />
+        </Link>
       </motion.div>
     </section>
   );

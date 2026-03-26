@@ -4,11 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CustomCursor } from "./components/ui/cursor";
 import Home from "./pages/home";
-import AboutPage from "./pages/about";
-import SkillsPage from "./pages/skills";
 import ProjectsPage from "./pages/projects";
-import ExperiencePage from "./pages/experience";
-import ContactPage from "./pages/contact";
+import TechStackPage from "./pages/tech-stack";
+import AchievementsPage from "./pages/achievements";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -24,11 +22,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/about" component={AboutPage} />
-      <Route path="/skills" component={SkillsPage} />
       <Route path="/projects" component={ProjectsPage} />
-      <Route path="/experience" component={ExperiencePage} />
-      <Route path="/contact" component={ContactPage} />
+      <Route path="/tech-stack" component={TechStackPage} />
+      <Route path="/achievements" component={AchievementsPage} />
       <Route component={NotFound} />
     </Switch>
   );

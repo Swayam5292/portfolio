@@ -6,7 +6,6 @@ const pages = [
   { name: "Projects",     href: "/projects" },
   { name: "Tech Stack",   href: "/tech-stack" },
   { name: "Achievements", href: "/achievements" },
-  { name: "Contact",      href: "/contact" },
 ];
 
 export function Footer() {

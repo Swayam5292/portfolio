@@ -40,25 +40,23 @@ export function About() {
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 />
                 <div className="relative aspect-square max-w-sm mx-auto rounded-2xl overflow-hidden glass-card p-2">
-                  <div className="w-full h-full rounded-xl bg-gradient-to-br from-cyan-500/20 via-blue-600/10 to-purple-600/20 flex items-center justify-center">
-                    <div className="text-center p-8">
-                      <motion.div
-                        className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-400 to-purple-600 mx-auto mb-4 flex items-center justify-center text-4xl font-bold text-white shadow-[0_0_40px_rgba(34,211,238,0.4)]"
-                        animate={{ boxShadow: ["0 0 20px rgba(34,211,238,0.3)", "0 0 60px rgba(168,85,247,0.5)", "0 0 20px rgba(34,211,238,0.3)"] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      >
-                        SK
-                      </motion.div>
-                      <p className="text-white font-bold text-xl">Swayam Kerekar</p>
-                      <p className="text-muted-foreground text-sm mt-1">AI/ML Enthusiast</p>
-                      <div className="flex justify-center gap-3 mt-4">
+                  <div className="relative w-full h-full rounded-xl overflow-hidden">
+                    <img
+                      src="/swayam-photo.jpeg"
+                      alt="Swayam Kerekar"
+                      className="w-full h-full object-cover object-top"
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                      <p className="text-white font-bold text-lg">Swayam Kerekar</p>
+                      <p className="text-cyan-400 text-sm">AI/ML Enthusiast</p>
+                      <div className="flex gap-3 mt-2">
                         <a href="https://github.com/Swayam5292" target="_blank" rel="noopener noreferrer"
-                           className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-muted-foreground hover:text-white transition-colors">
-                          <Github size={18} />
+                           className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+                          <Github size={16} />
                         </a>
                         <a href="https://www.linkedin.com/in/swayam-kerekar-8063a334a/" target="_blank" rel="noopener noreferrer"
-                           className="p-2 rounded-lg bg-white/5 hover:bg-blue-500/20 text-muted-foreground hover:text-blue-400 transition-colors">
-                          <Linkedin size={18} />
+                           className="p-1.5 rounded-lg bg-white/10 hover:bg-blue-500/30 text-white hover:text-blue-400 transition-colors">
+                          <Linkedin size={16} />
                         </a>
                       </div>
                     </div>

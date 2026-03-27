@@ -33,7 +33,7 @@ export function Navbar() {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "py-3" : "py-5"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className={`flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-300 ${scrolled ? "glass" : "bg-transparent"}`}>
+        <nav className="flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-300 glass">
 
           {/* Logo */}
           <Link href="/" className="font-display font-bold text-xl tracking-tight flex items-center gap-2 group">
@@ -41,7 +41,7 @@ export function Navbar() {
               SK
             </span>
             <span className="group-hover:text-cyan-400 transition-colors">
-              Swayam<span className="text-muted-foreground">.dev</span>
+              Swayam
             </span>
           </Link>
 

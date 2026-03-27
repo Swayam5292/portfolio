@@ -8,6 +8,7 @@ const navLinks = [
   { name: "Projects",     href: "/projects" },
   { name: "Tech Stack",   href: "/tech-stack" },
   { name: "Achievements", href: "/achievements" },
+  { name: "Contact",      href: "/contact" },
 ];
 
 export function Navbar() {
@@ -64,9 +65,9 @@ export function Navbar() {
               );
             })}
 
-            {/* Hire Me CTA — scrolls to #contact on home, goes to home#contact otherwise */}
+            {/* Hire Me CTA */}
             <Link
-              href="/#contact"
+              href="/contact"
               className="px-5 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-600/20 hover:from-cyan-500/30 hover:to-purple-600/30 border border-white/20 text-sm font-medium transition-all hover:shadow-[0_0_20px_rgba(147,51,234,0.3)] hover:-translate-y-0.5"
             >
               Hire Me

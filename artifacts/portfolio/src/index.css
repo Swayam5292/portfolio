@@ -97,6 +97,28 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600;
   }
   
+  .input-field {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: white;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .input-field::placeholder {
+    color: hsl(var(--muted-foreground) / 0.6);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: rgba(34,211,238,0.35);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.12);
+  }
+
   .gradient-border {
     position: relative;
     background: clip-padding;

@@ -96,10 +96,13 @@ export function Hero() {
         transition={{ delay: 1, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce"
       >
-        <Link href="/about" className="flex flex-col items-center gap-1 hover:text-cyan-400 transition-colors">
+        <button
+          onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+          className="flex flex-col items-center gap-1 hover:text-cyan-400 transition-colors cursor-pointer"
+        >
           <span className="text-xs uppercase tracking-widest">Explore</span>
           <ChevronDown size={20} />
-        </Link>
+        </button>
       </motion.div>
     </section>
   );

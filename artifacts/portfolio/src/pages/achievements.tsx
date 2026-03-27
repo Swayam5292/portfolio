@@ -2,7 +2,7 @@ import { PageLayout } from "../components/layout/page-layout";
 import { ScrollReveal, StaggerContainer, StaggerItem, TextReveal } from "../components/ui/scroll-reveal";
 import { motion } from "framer-motion";
 import {
-  Code, Github, GraduationCap, Globe, Layers, ExternalLink,
+  Code, Github, GraduationCap, Globe, ExternalLink,
   Cloud, Database, Brain, BarChart2, Building2, Cpu, Shield, Sparkles, FlaskConical,
 } from "lucide-react";
 
@@ -31,12 +31,6 @@ const timelineItems = [
     title: "charm-my-ai", org: "TypeScript AI Project", date: "Mar 2026",
     desc: "Built an AI-powered application in TypeScript — my first step into applied AI development.",
     link: "https://github.com/Swayam5292/charm-my-ai",
-  },
-  {
-    id: 5, icon: <Layers size={18} />, color: "green",
-    title: "descision-ai", org: "AI Decision Tool", date: "Mar 2026",
-    desc: "Created an AI-assisted decision-making tool that translates inputs into intelligent recommendations.",
-    link: "https://github.com/Swayam5292/descision-ai",
   },
 ];
 

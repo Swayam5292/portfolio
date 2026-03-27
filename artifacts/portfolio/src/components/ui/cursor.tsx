@@ -1,116 +1,95 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [trail, setTrail] = useState<{ x: number; y: number; id: number }[]>([]);
-  const trailIdRef = useRef(0);
 
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
+  const cursorX = useMotionValue(-200);
+  const cursorY = useMotionValue(-200);
 
-  const dotX = useSpring(cursorX, { stiffness: 700, damping: 35, mass: 0.5 });
-  const dotY = useSpring(cursorY, { stiffness: 700, damping: 35, mass: 0.5 });
+  /* Dot — snappy */
+  const dotX = useSpring(cursorX, { stiffness: 800, damping: 40, mass: 0.4 });
+  const dotY = useSpring(cursorY, { stiffness: 800, damping: 40, mass: 0.4 });
 
-  const glowX = useSpring(cursorX, { stiffness: 80, damping: 20, mass: 2 });
-  const glowY = useSpring(cursorY, { stiffness: 80, damping: 20, mass: 2 });
+  /* Glow — lazy lag for depth */
+  const glowX = useSpring(cursorX, { stiffness: 60, damping: 18, mass: 2 });
+  const glowY = useSpring(cursorY, { stiffness: 60, damping: 18, mass: 2 });
 
   useEffect(() => {
-    const updateMouse = (e: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      const id = ++trailIdRef.current;
-      setTrail(prev => [...prev.slice(-8), { x: e.clientX, y: e.clientY, id }]);
     };
-    const handleOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      setIsHovering(
-        !!(target.closest("a") || target.closest("button") || target.closest("input") || target.closest("textarea"))
-      );
+    const onOver = (e: MouseEvent) => {
+      const t = e.target as HTMLElement;
+      setIsHovering(!!(t.closest("a, button, input, textarea, [role='button']")));
     };
-    const handleDown = () => setIsClicking(true);
-    const handleUp = () => setIsClicking(false);
+    const onDown = () => setIsClicking(true);
+    const onUp   = () => setIsClicking(false);
 
-    window.addEventListener("mousemove", updateMouse);
-    window.addEventListener("mouseover", handleOver);
-    window.addEventListener("mousedown", handleDown);
-    window.addEventListener("mouseup", handleUp);
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseover", onOver);
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("mouseup",   onUp);
     return () => {
-      window.removeEventListener("mousemove", updateMouse);
-      window.removeEventListener("mouseover", handleOver);
-      window.removeEventListener("mousedown", handleDown);
-      window.removeEventListener("mouseup", handleUp);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseover", onOver);
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mouseup",   onUp);
     };
-  }, []);
+  }, [cursorX, cursorY]);
 
+  /* Hide on touch devices */
   return (
-    <div className="hidden md:block pointer-events-none">
-      {/* Comet trail */}
-      {trail.map((point, i) => {
-        const opacity = (i + 1) / trail.length;
-        return (
-          <motion.div
-            key={point.id}
-            className="fixed top-0 left-0 rounded-full pointer-events-none z-[9994]"
-            style={{
-              x: point.x - 3,
-              y: point.y - 3,
-              width: 6,
-              height: 6,
-              opacity: opacity * 0.45,
-              scale: opacity * 0.6,
-              background: `hsl(${180 + i * 10}, 100%, 60%)`,
-              filter: "blur(1px)",
-            }}
-          />
-        );
-      })}
+    <div className="hidden md:block pointer-events-none select-none">
 
-      {/* Core dot */}
+      {/* ── Ambient glow — large, soft, lags behind ── */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998]"
-        style={{ x: dotX, y: dotY }}
-      >
-        <motion.div
-          animate={{
-            width: isClicking ? 18 : isHovering ? 8 : 10,
-            height: isClicking ? 18 : isHovering ? 8 : 10,
-            background: isHovering
-              ? "radial-gradient(circle, #a855f7, #7c3aed)"
-              : isClicking
-              ? "radial-gradient(circle, #fff, #22d3ee)"
-              : "radial-gradient(circle, #22d3ee, #3b82f6)",
-            boxShadow: isHovering
-              ? "0 0 15px rgba(168,85,247,0.9), 0 0 30px rgba(168,85,247,0.4)"
-              : isClicking
-              ? "0 0 20px rgba(255,255,255,1), 0 0 40px rgba(34,211,238,0.8)"
-              : "0 0 10px rgba(34,211,238,0.8), 0 0 20px rgba(34,211,238,0.3)",
-          }}
-          transition={{ type: "spring", stiffness: 500, damping: 25 }}
-          className="rounded-full"
-          style={{ marginLeft: -5, marginTop: -5 }}
-        />
-      </motion.div>
-
-      {/* Ambient glow */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9993]"
+        className="fixed top-0 left-0 pointer-events-none z-[9990]"
         style={{ x: glowX, y: glowY }}
       >
         <motion.div
+          className="rounded-full"
           animate={{
-            opacity: isHovering ? 0.3 : 0.12,
-            scale: isHovering ? 1.4 : 1,
+            width:   isHovering ? 220 : 180,
+            height:  isHovering ? 220 : 180,
+            opacity: isHovering ? 0.28 : 0.14,
             background: isHovering
-              ? "radial-gradient(circle, rgba(168,85,247,0.5), transparent 70%)"
-              : "radial-gradient(circle, rgba(34,211,238,0.4), transparent 70%)",
+              ? "radial-gradient(circle, rgba(168,85,247,0.7) 0%, transparent 70%)"
+              : "radial-gradient(circle, rgba(34,211,238,0.6) 0%, transparent 70%)",
           }}
-          transition={{ duration: 0.4 }}
-          className="w-48 h-48 rounded-full blur-2xl"
-          style={{ marginLeft: -96, marginTop: -96 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          style={{ marginLeft: -90, marginTop: -90, filter: "blur(2px)" }}
         />
       </motion.div>
+
+      {/* ── Core glowing dot ── */}
+      <motion.div
+        className="fixed top-0 left-0 pointer-events-none z-[9999]"
+        style={{ x: dotX, y: dotY }}
+      >
+        <motion.div
+          className="rounded-full"
+          animate={{
+            width:  isClicking ? 22 : isHovering ? 14 : 12,
+            height: isClicking ? 22 : isHovering ? 14 : 12,
+            background: isClicking
+              ? "radial-gradient(circle, #ffffff, #22d3ee)"
+              : isHovering
+              ? "radial-gradient(circle, #d8b4fe, #a855f7)"
+              : "radial-gradient(circle, #67e8f9, #22d3ee)",
+            boxShadow: isClicking
+              ? "0 0 0 3px rgba(255,255,255,0.3), 0 0 18px 4px rgba(255,255,255,0.7), 0 0 40px 8px rgba(34,211,238,0.5)"
+              : isHovering
+              ? "0 0 0 3px rgba(168,85,247,0.25), 0 0 16px 4px rgba(168,85,247,0.7), 0 0 36px 8px rgba(168,85,247,0.3)"
+              : "0 0 0 2px rgba(34,211,238,0.15), 0 0 12px 3px rgba(34,211,238,0.6), 0 0 28px 6px rgba(34,211,238,0.2)",
+          }}
+          transition={{ type: "spring", stiffness: 400, damping: 22 }}
+          style={{ marginLeft: -6, marginTop: -6 }}
+        />
+      </motion.div>
+
     </div>
   );
 }
